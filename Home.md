@@ -9,6 +9,8 @@ Features
 - Provide retry mechanism to handle failures in message processing.
 - Allow subscription of Consumers to messages that match a particular expression
 
+[JavaDoc](https://nikhilmaheshwari.github.io/InMemQueue/MemoryQueue/target/site/apidocs/)
+
 # Code Samples
 * Initialiser
 ```Java    
