@@ -52,6 +52,12 @@ Features
    1. Implementation of Listener (MQMessageReader) to read on any new message 
 ```Java
 class QueueListener implements MQMessageReader {
+
+    /*
+    * In case of succcessful processing, return MQReadAction.COMMIT;
+    * In case of error in processing, return MQReadAction.ROLLBACK
+    * In case of ROLLBACK, message will be put back to queue
+    */
     @Override
     public MQReadAction OnRead(MQReader reader, Message message) {
         System.out.println("Message read : "+message.toString());
