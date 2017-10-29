@@ -74,3 +74,19 @@ class QueueListener implements MQMessageReader {
     }
 }
 ```
+* MQ Subscriber
+```Java
+    MQSubscribeProcessor subscriber = queue.getMqSubscriber();
+    subscriber.subscribe("^[^0-9]*[12]?[0-9]{1,2}[^0-9]*", new SubscriptionListener());
+```
+    1. Implementation of Listener (MQSubscriptionReader) to for subscriber
+```Java
+class SubscriptionListener implements MQSubscriptionReader{
+
+    @Override
+    public void OnRead(Message message) {
+        System.out.println("Subscription message received : "+message.toString());
+    }
+}
+
+```
