@@ -28,6 +28,27 @@ Features
     System.out.println("Reader is : "+reader.isConnected());
     reader.startReading();
 ```
+* MQ Reader on new thread
+```Java
+    final MQReadProcessor reader = queue.getMqReader(new QueueListener(), "Reader1");
+    reader.connect();
+    System.out.println("Reader is : "+reader.isConnected());
+    Runnable readerRunnable = () -> {
+        try {
+            reader.startReading();
+            Thread.sleep(30000);
+        } catch (IllegalAccessException e) {
+            e.printStackTrace();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    };
+
+    Thread readerThread = new Thread(readerRunnable);
+    readerThread.start();
+
+    
+```
    1. Implementation of Listener (MQMessageReader) to read on any new message 
 ```Java
 class QueueListener implements MQMessageReader {
