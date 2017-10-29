@@ -16,7 +16,40 @@ Features
     MemoryQueue queue = new InMemoryQueue(size);
 ```
 * MQ Writer
+```Java    
     final MQWriteProcessor producer = queue.getMqWriter();
     for(int j = 0; j < 800; j++)
                    producer.WriteMessage(String.format("Adding Index "+index + " Value : "+ j));
+```
+* MQ Reader on same thread
+```Java
+    final MQReadProcessor reader = queue.getMqReader(new QueueListener(), "Reader1");
+    reader.connect();
+    System.out.println("Reader is : "+reader.isConnected());
+    reader.startReading();
+```
+### Implementation of Listener (MQMessageReader) to read on any new message 
+```Java
+class QueueListener implements MQMessageReader {
+    @Override
+    public MQReadAction OnRead(MQReader reader, Message message) {
+        System.out.println("Message read : "+message.toString());
+        return MQReadAction.COMMIT;
+    }
 
+    @Override
+    public void OnConnect(MQReader reader) {
+        System.out.println("CONNECTED to MQ.");
+    }
+
+    @Override
+    public void OnError(MQReader reader, MqReturnCode returnCode) {
+        System.err.println("Erron in processing : "+ returnCode);
+    }
+
+    @Override
+    public void OnDisconnect(MQReader reader) {
+        System.out.println("DisConnected to MQ.");
+    }
+}
+```
