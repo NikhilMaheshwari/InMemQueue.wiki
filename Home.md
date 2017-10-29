@@ -80,6 +80,7 @@ class QueueListener implements MQMessageReader {
     subscriber.subscribe("^[^0-9]*[12]?[0-9]{1,2}[^0-9]*", new SubscriptionListener());
 ```
     1. Implementation of Listener (MQSubscriptionReader) to for subscriber
+
 ```Java
 class SubscriptionListener implements MQSubscriptionReader{
 
