@@ -11,10 +11,10 @@ Features
 
 # Code Samples
 * Initialiser
-'''Java    
+```Java    
     int size = 100;
     MemoryQueue queue = new InMemoryQueue(size);
-'''
+```
 * MQ Writer
     final MQWriteProcessor producer = queue.getMqWriter();
     for(int j = 0; j < 800; j++)
